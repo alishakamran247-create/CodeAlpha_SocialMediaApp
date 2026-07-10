@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CodeAlpha Social</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <h1 class="logo">Social<span>Sphere</span></h1>
+    <div class="nav-right">
+      <span id="authArea">
+        <button id="loginBtn">Login</button>
+        <button id="registerBtn">Register</button>
+      </span>
+      <span id="userArea" style="display:none;">
+        <img id="userAvatar" class="avatar-sm" src="">
+        <b id="userName"></b>
+        <button id="profileBtn">My Profile</button>
+        <button id="logoutBtn">Logout</button>
+      </span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Feed View -->
+    <div id="feedView">
+      <div id="createPostBox" class="card" style="display:none;">
+        <textarea id="postContent" placeholder="What's on your mind?"></textarea>
+        <input type="text" id="postImage" placeholder="Image URL (optional)">
+        <button id="postSubmit">Post</button>
+      </div>
+      <div id="feedList"></div>
+    </div>
+
+    <!-- Profile View -->
+    <div id="profileView" style="display:none;">
+      <div class="card profile-header">
+        <img id="profileAvatar" class="avatar-lg" src="">
+        <div>
+          <h2 id="profileName"></h2>
+          <p id="profileBio"></p>
+          <p><span id="followerCount">0</span> Followers · <span id="followingCount">0</span> Following</p>
+          <button id="followBtn" style="display:none;">Follow</button>
+        </div>
+      </div>
+      <button id="backToFeed">← Back to Feed</button>
+      <div id="profilePosts"></div>
+    </div>
+
+  </main>
+
+  <!-- Comments Modal -->
+  <div id="commentsModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" id="closeComments">&times;</span>
+      <h3>Comments</h3>
+      <div id="commentsList"></div>
+      <div class="comment-input">
+        <input type="text" id="commentText" placeholder="Write a comment...">
+        <button id="commentSubmit">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" id="closeAuth">&times;</span>
+      <h2 id="authTitle">Login</h2>
+      <input type="text" id="authName" placeholder="Name" style="display:none;">
+      <input type="email" id="authEmail" placeholder="Email">
+      <input type="password" id="authPassword" placeholder="Password">
+      <button id="authSubmit">Login</button>
+      <p id="authError" class="error"></p>
+    </div>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
